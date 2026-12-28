@@ -1,191 +1,382 @@
 import React, { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
-const sections = [
+const experiences = [
   {
-    id: "01",
-    title: "MATTHEW LUCKY NATANAEL",
-    subtitle: "COLLAGE STUDENT",
-    label: "BIO / PROFILE",
-    tagline: "GOTTA GO FAST!",
-    footer: "CIHUYYYY",
-    content: (
-      <div className="space-y-4">
-        <p className="text-neutral-300 text-xs sm:text-sm md:text-base leading-relaxed">
-          Mahasiswa Fakultas Industri Kreatif Prodi Desain Komunikasi Visual Universitas Surabaya (UBAYA)
-          pengalaman lebih dari satu tahun sebagai full-stack web developer.
-          Berfokus pada pembangunan aplikasi web yang responsif, modular, dan
-          memiliki transisi antarmuka yang halus.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-white/10 text-[11px] sm:text-xs tracking-wider">
-          <div>
-            <span className="text-neutral-500 block">LOCATION</span>
-            <span className="text-white">Surabaya, East Java</span>
-          </div>
-          <div>
-            <span className="text-neutral-500 block">SKILL</span>
-            <span className="text-white">Photography · Videography · Illustration</span>
-          </div>
-        </div>
-      </div>
-    ),
+    title: "AURA AWARDS 2026",
+    desc: "Menjadi Koordinator untuk divisi PDD pada acara talkshow, awarding dan malam apresiasi untuk mahasiswa UBAYA yang bernama AURA AWARDS.",
   },
   {
-    id: "02",
-    title: "EDUCATION",
-    subtitle: "ACADEMIC PATH",
-    label: "2017 — 2024",
-    tagline: "STRONG FOUNDATION",
-    footer: "ALWAYS LEARNING",
-    content: (
-      <div className="space-y-4 sm:space-y-5">
-        <div className="border-l-2 border-white pl-3 sm:pl-4">
-          <span className="text-[10px] sm:text-[11px] tracking-widest text-neutral-400">
-            2024 — Now
-          </span>
-          <h3 className="text-sm sm:text-lg font-bold text-white tracking-wide">
-            Universitas Surabaya (UBAYA)
-          </h3>
-          <p className="text-xs sm:text-sm text-neutral-300">
-            S1 Desain Komunikasi Visual (Visual Communication Design)
-          </p>
-        </div>
-        <div className="border-l-2 border-white/30 pl-3 sm:pl-4">
-          <span className="text-[10px] sm:text-[11px] tracking-widest text-neutral-400">
-            2021 - 2024
-          </span>
-          <h3 className="text-sm sm:text-lg font-bold text-white tracking-wide">
-            SMA Katolik St. Thomas Aquino
-          </h3>
-          <p className="text-xs sm:text-sm text-neutral-300">Tulungagung</p>
-        </div>
-      </div>
-    ),
+    title: "MOB UBAYA 2026",
+    desc: "Menjadi Wakil koordinator mahasiswa untuk divisi MAPING (Mahasiswa Pendamping) untuk MOB UBAYA 2026.",
   },
   {
-    id: "03",
-    title: "HARD SKILLS",
-    subtitle: "CORE ARSENAL",
-    label: "FRONTEND & BACKEND",
-    tagline: "BUILT TO SCALE",
-    footer: "CLEAN & MODULAR",
-    content: (
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 sm:gap-y-3">
-        {[
-          { name: "React.js", level: "100%" },
-          { name: "Tailwind CSS", level: "95%" },
-          { name: "JavaScript", level: "90%" },
-          { name: "MySQL", level: "85%" },
-          { name: "HTML", level: "80%" },
-          { name: "Flutter", level: "70%" },
-          { name: "Laravel", level: "70%" },
-          { name: "Node.js", level: "85%" },
-        ].map((skill) => (
-          <div key={skill.name}>
-            <div className="flex justify-between text-[11px] sm:text-xs tracking-wider mb-1">
-              <span className="text-white">{skill.name}</span>
-              <span className="text-neutral-400">{skill.level}</span>
-            </div>
-            <div className="h-[3px] w-full bg-white/10 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-white rounded-full"
-                style={{ width: skill.level }}
-              />
-            </div>
-          </div>
-        ))}
-      </div>
-    ),
+    title: "BEM UBAYA 26/27",
+    desc: "Menjadi Menteri untuk kementrian KOMINFO pada organisasi mahasiswa Badan Eksekutif Mahasiswa Universitas Surabaya.",
   },
   {
-    id: "04",
-    title: "SELECTED WORK",
-    subtitle: "FEATURED PROJECTS",
-    label: "REAL WORLD APPS",
-    tagline: "SHIPPED & LIVE",
-    footer: "END-TO-END BUILD",
-    content: (
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 text-xs">
-        {[
-          {
-            name: "Nozze",
-            desc: "Platform undangan digital kustom (React, Node.js, MySQL)",
-          },
-          {
-            name: "Trustprop",
-            desc: "Platform jual, beli, dan sewa properti Surabaya",
-          },
-          { name: "APIKKO", desc: "Website company profile resmi perusahaan" },
-          {
-            name: "RT Digital",
-            desc: "Landing page manajemen komunitas & Help Center",
-          },
-        ].map((proj) => (
-          <div
-            key={proj.name}
-            className="p-2.5 sm:p-3 rounded-lg bg-white/5 border border-white/10 hover:border-white/30 transition"
-          >
-            <h4 className="font-bold text-white tracking-wider text-xs sm:text-sm mb-0.5 sm:mb-1">
-              {proj.name}
-            </h4>
-            <p className="text-neutral-400 text-[11px] sm:text-xs leading-relaxed">
-              {proj.desc}
-            </p>
-          </div>
-        ))}
-      </div>
-    ),
+    title: "SANDYAKALA EXHIBITION",
+    desc: "PIC Protokoler untuk acara grand launching prodi Desain Komunikasi Visual sekaligus National Exhibition yang diadakan di balai pemuda",
   },
   {
-    id: "05",
-    title: "EXPERIENCE",
-    subtitle: "CONTACT & LINKS",
-    label: "OPEN TO COLLAB",
-    tagline: "LET'S BUILD TOGETHER",
-    footer: "EST. 2026",
-    content: (
-      <div className="space-y-4">
-        <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-          Berpengalaman mengembangkan aplikasi web dari tahap perancangan UI/UX,
-          integrasi REST API, hingga deployment hosting & database.
-        </p>
-        <div className="flex flex-wrap gap-2 sm:gap-3 pt-1">
-          <a
-            href="https://github.com/"
-            target="_blank"
-            rel="noreferrer"
-            className="px-3.5 sm:px-4 py-2 text-[11px] sm:text-xs tracking-widest uppercase border border-white/20 text-white rounded hover:bg-white hover:text-black transition"
-          >
-            GitHub
-          </a>
-          <a
-            href="https://linkedin.com/"
-            target="_blank"
-            rel="noreferrer"
-            className="px-3.5 sm:px-4 py-2 text-[11px] sm:text-xs tracking-widest uppercase border border-white/20 text-white rounded hover:bg-white hover:text-black transition"
-          >
-            LinkedIn
-          </a>
-          <a
-            href="https://instagram.com/"
-            target="_blank"
-            rel="noreferrer"
-            className="px-3.5 sm:px-4 py-2 text-[11px] sm:text-xs tracking-widest uppercase border border-white/20 text-white rounded hover:bg-white hover:text-black transition"
-          >
-            Instagram
-          </a>
-        </div>
-      </div>
-    ),
+    title: "INNER GLOW 2025",
+    desc: "Wakoor untuk divisi sponsorship pada acara talk show tentang kesehatan mental yaitu INNER GLOW yang diadakan di universitas surabaya",
+  },
+  {
+    title: "MOB UBAYA 2025",
+    desc: "Koor Mahasiswa untuk divisi Rector Cup, dan menjadi koor termuda pada MOB UBAYA 2025",
+  },
+  {
+    title: "KEGIATAN SINERGITAS FIK X DPRD",
+    desc: "Anggota Keamanan pada event SINERGITAS yang diadakan oleh FIK dan DPRD",
+  },
+  {
+    title: "MPM UBAYA 2025/2026",
+    desc: "Koordinator untuk divisi advokasi didalam organisasi tingkat universitas di UBAYA",
+  },
+  {
+    title: "PELATIHAN AUDIT ORMAWA",
+    desc: "Koordinator untuk divisi PDD di event pelatihan audit yang diadakan oleh MPM dan BEM UBAYA",
+  },
+  {
+    title: "UBAYA GRADUATION SHOW",
+    desc: "Menjadi anggota dalam divisi keamanan pada Graduation Show untuk desain fashion UBAYA yang diadakan di Tunjungan Plaza",
+  },
+  {
+    title: "KONGRES MAHASISWA 2025",
+    desc: "Menjadi wakil koordinator PDD untuk event Kongres mahaasiswa yang diadakan oleh MPM UBAYA di UBAYA.",
+  },
+  {
+    title: "STUDI BANDING MM UNTAR 2025",
+    desc: "Menjadi Koordinator divisi PDD untuk event yang diadakan oleh MPM UBAYA dan MM UNTAR JAKARTA",
+  },
+  {
+    title: "PENGABDIAN MASYARAKAT UPUD JOMBANG",
+    desc: "Menjadi mahasiswa pembantu dalam hal desain pada kegiatan pengabdian masyarakat yang ber lokasi di jombang",
+  },
+  {
+    title: "SUARA MAHASISWA 2026",
+    desc: "Menjadi ketua pelaksana event suara mahasiswa yang menjadi event wajib dari MPM UBAYA, event ini terdiri dari sosialisasi, roadshow, dan juga main event",
+  },
+  {
+    title: "UNNO FEST VOL 7",
+    desc: "Menjadi anggota divisi acara pada event yang bernama unno fest, event dari unit UIH UBAYA",
+  },
+  {
+    title: "CREATIVE VISUAL COMPETITION 3",
+    desc: "Menjadi anggota PDD di event yang dibuat oleh FIK sebagai ajang kompetisi untuk anak SMA",
+  },
+  {
+    title: "UBAYA GOT TALENT 2026",
+    desc: "Menjadi Koordinator untuk divisi PDD pada event UBAYA GOT TALENT dibawah naungan BEM UBAYA.",
+  },
+  {
+    title: "NCFS FUTSAL SERIES 2026",
+    desc: "Menjadi anggota dalam photoshoot untuk event ncfs futsal series region surabaya",
+  },
+  {
+    title: "LIMA UNIFEST / UBAYA GAMES 2026",
+    desc: "Menjadi Koordinator Lapangan desain poster dan menjadi PIC Art fest sebuah pameran untuk hasil karya seni dalam perlombaan.",
   },
 ];
+
+// Sesuaikan nama file gambar dengan yang ada di dalam folder public/ kamu
+const workCategories = [
+  {
+    id: "photography",
+    name: "Photography",
+    short: "Visual Storytelling & Street Shots",
+    folder: "/photography/",
+    items: [
+      { title: "Photo 01", file: "/photography/1.jpeg" },
+      { title: "Photo 02", file: "/photography/2.jpeg" },
+      { title: "Photo 03", file: "/photography/3.jpeg" },
+      { title: "Photo 04", file: "/photography/4.jpeg" },
+      { title: "Photo 05", file: "/photography/5.jpeg" },
+    ],
+  },
+  {
+    id: "illustration",
+    name: "Illustration",
+    short: "Digital Art & Character Design",
+    folder: "/illustration/",
+    items: [
+      { title: "Illustration 01", file: "/illustration/1.jpeg" },
+      { title: "Illustration 02", file: "/illustration/2.jpeg" },
+      { title: "Illustration 03", file: "/illustration/3.jpeg" },
+      { title: "Illustration 04", file: "/illustration/4.jpeg" },
+      { title: "Illustration 05", file: "/illustration/5.jpeg" },
+    ],
+  },
+  {
+    id: "sosmed",
+    name: "Design Graphic Sosmed",
+    short: "Feeds, Posters & Social Campaigns",
+    folder: "/design-graphic-sosmed/",
+    items: [
+      { title: "Design 01", file: "/design-graphic-sosmed/1.jpeg" },
+      { title: "Design 02", file: "/design-graphic-sosmed/2.jpeg" },
+    ],
+  },
+];
+
+// Komponen khusus galeri Selected Work (Photography, Illustration, Design Graphic Sosmed)
+function SelectedWorkGallery({ onPreview }) {
+  const [activeCat, setActiveCat] = useState(workCategories[0].id);
+  const currentCat = workCategories.find((c) => c.id === activeCat);
+
+  return (
+    <div
+      onWheel={(e) => e.stopPropagation()}
+      onTouchMove={(e) => e.stopPropagation()}
+      className="space-y-4"
+    >
+      {/* Tab Kategori dengan Animasi Active Pill */}
+      <div className="flex flex-wrap gap-2">
+        {workCategories.map((cat) => {
+          const isSelected = cat.id === activeCat;
+          return (
+            <button
+              key={cat.id}
+              onClick={(e) => {
+                e.stopPropagation();
+                setActiveCat(cat.id);
+              }}
+              className={`relative px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-medium tracking-wider uppercase transition-colors cursor-pointer ${
+                isSelected
+                  ? "text-black"
+                  : "text-neutral-400 border border-white/15 hover:border-white/40 hover:text-white"
+              }`}
+            >
+              {isSelected && (
+                <motion.span
+                  layoutId="activeWorkTab"
+                  transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                  className="absolute inset-0 bg-white rounded-full -z-10"
+                />
+              )}
+              {cat.name}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Info Singkat Kategori */}
+      <div className="flex items-center justify-between text-[10px] sm:text-[11px] text-neutral-400 tracking-widest uppercase border-b border-white/10 pb-2">
+        <span>{currentCat.short}</span>
+        <span className="font-mono text-neutral-500">
+          {currentCat.items.length} Works
+        </span>
+      </div>
+
+      {/* Grid Foto dengan Transisi AnimatePresence */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={currentCat.id}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.25 }}
+          className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 max-h-[34dvh] sm:max-h-[240px] overflow-y-auto pr-1 touch-pan-y overscroll-contain"
+        >
+          {currentCat.items.map((item, idx) => (
+            <motion.button
+              key={item.file}
+              type="button"
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: idx * 0.05, duration: 0.25 }}
+              whileHover={{ y: -3, scale: 1.02 }}
+              onClick={(e) => {
+                e.stopPropagation();
+                onPreview({ ...item, category: currentCat.name });
+              }}
+              className="group relative aspect-[4/5] rounded-xl overflow-hidden bg-white/5 border border-white/10 hover:border-white/40 transition-colors cursor-pointer text-left"
+            >
+              <img
+                src={item.file}
+                alt={item.title}
+                loading="lazy"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5">
+                <span className="text-[10px] sm:text-[11px] font-semibold tracking-wider text-white uppercase">
+                  {item.title}
+                </span>
+              </div>
+            </motion.button>
+          ))}
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
 
 function MainMenu() {
   const [activeIndex, setActiveIndex] = useState(0); // Mulai dari kartu paling atas (01)
   const [stepDistance, setStepDistance] = useState(175);
+  const [previewImage, setPreviewImage] = useState(null);
   const isScrolling = useRef(false);
   const touchStartY = useRef(null);
   const containerRef = useRef(null);
+
+  const sections = [
+    {
+      id: "01",
+      title: "MATTHEW LUCKY NATANAEL",
+      subtitle: "COLLAGE STUDENT",
+      label: "BIO / PROFILE",
+      tagline: "GOTTA GO FAST!",
+      footer: "CIHUYYYY",
+      content: (
+        <div className="space-y-4">
+          <p className="text-neutral-300 text-xs sm:text-sm md:text-base leading-relaxed">
+            Mahasiswa Fakultas Industri Kreatif Prodi Desain Komunikasi Visual
+            Universitas Surabaya (UBAYA) dengan berbagai pengalaman organisasi
+            dan event selama menjalani masa kuliah.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-white/10 text-[11px] sm:text-xs tracking-wider">
+            <div>
+              <span className="text-neutral-500 block">LOCATION</span>
+              <span className="text-white">Surabaya, East Java</span>
+            </div>
+            <div>
+              <span className="text-neutral-500 block">SKILL</span>
+              <span className="text-white">
+                Photography · Videography · Illustration
+              </span>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "02",
+      title: "EDUCATION",
+      subtitle: "ACADEMIC PATH",
+      label: "2017 — 2024",
+      tagline: "STRONG FOUNDATION",
+      footer: "ALWAYS LEARNING",
+      content: (
+        <div className="space-y-4 sm:space-y-5">
+          <div className="border-l-2 border-white pl-3 sm:pl-4">
+            <span className="text-[10px] sm:text-[11px] tracking-widest text-neutral-400">
+              2024 — Now
+            </span>
+            <h3 className="text-sm sm:text-lg font-bold text-white tracking-wide">
+              Universitas Surabaya (UBAYA)
+            </h3>
+            <p className="text-xs sm:text-sm text-neutral-300">
+              S1 Desain Komunikasi Visual (Visual Communication Design)
+            </p>
+          </div>
+          <div className="border-l-2 border-white/30 pl-3 sm:pl-4">
+            <span className="text-[10px] sm:text-[11px] tracking-widest text-neutral-400">
+              2021 - 2024
+            </span>
+            <h3 className="text-sm sm:text-lg font-bold text-white tracking-wide">
+              SMA Katolik St. Thomas Aquino
+            </h3>
+            <p className="text-xs sm:text-sm text-neutral-300">Tulungagung</p>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "03",
+      title: "HARD SKILLS",
+      subtitle: "CORE SKKILL",
+      label: "HARD SKILL",
+      tagline: "BUILT TO SCALE",
+      footer: "CLEAN & MODULAR",
+      content: (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 sm:gap-y-3">
+          {[
+            { name: "Photography", level: "100%" },
+            { name: "Videography", level: "95%" },
+            { name: "Illustration", level: "90%" },
+            { name: "Design Graphic - Social Media", level: "85%" },
+          ].map((skill) => (
+            <div key={skill.name}>
+              <div className="flex justify-between text-[11px] sm:text-xs tracking-wider mb-1">
+                <span className="text-white">{skill.name}</span>
+                <span className="text-neutral-400">{skill.level}</span>
+              </div>
+              <div className="h-[3px] w-full bg-white/10 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-white rounded-full"
+                  style={{ width: skill.level }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      ),
+    },
+    {
+      id: "04",
+      title: "SOFT SKILLS",
+      subtitle: "KEMAMPUAN",
+      label: "SOFT SKILL",
+      tagline: "BUILT TO SCALE",
+      footer: "PERSONAL TRAITS",
+      content: (
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          {["Kreatif", "Komunikatif", "Leadership", "Teamwork."].map(
+            (skill) => (
+              <li
+                key={skill}
+                className="flex items-center gap-3 p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/25 transition"
+              >
+                <span className="h-2 w-2 rounded-full bg-white shrink-0" />
+                <span className="text-sm sm:text-base font-medium tracking-wide text-white">
+                  {skill}
+                </span>
+              </li>
+            ),
+          )}
+        </ul>
+      ),
+    },
+    {
+      id: "05",
+      title: "SELECTED WORK",
+      subtitle: "FEATURED WORKS",
+      label: "CREATIVE PORTFOLIO",
+      tagline: "VISUAL & DESIGN",
+      footer: "CLICK TO PREVIEW",
+      content: <SelectedWorkGallery onPreview={setPreviewImage} />,
+    },
+    {
+      id: "06",
+      title: "EXPERIENCE",
+      subtitle: "PENGALAMAN",
+      label: "ORGANISASI & EVENT",
+      tagline: "ALL JOURNEY",
+      footer: "EST. 2026",
+      content: (
+        <div
+          onWheel={(e) => e.stopPropagation()}
+          onTouchMove={(e) => e.stopPropagation()}
+          className="max-h-[42dvh] sm:max-h-[280px] overflow-y-auto pr-2 touch-pan-y overscroll-contain grid grid-cols-1 md:grid-cols-2 gap-3"
+        >
+          {experiences.map((exp, index) => (
+            <div
+              key={index}
+              className="p-3 rounded-lg bg-white/5 border border-white/10 hover:border-white/25 transition"
+            >
+              <h4 className="font-bold text-white tracking-wide text-xs sm:text-sm mb-1">
+                {exp.title}
+              </h4>
+              <ul className="list-disc list-inside text-neutral-300 text-[11px] sm:text-xs leading-relaxed">
+                <li>{exp.desc}</li>
+              </ul>
+            </div>
+          ))}
+        </div>
+      ),
+    },
+  ];
 
   const handleStep = (dir) => {
     setActiveIndex((prev) => {
@@ -216,7 +407,7 @@ function MainMenu() {
   // Scroll wheel & keyboard
   useEffect(() => {
     const onWheel = (e) => {
-      if (isScrolling.current) return;
+      if (previewImage || isScrolling.current) return;
       if (Math.abs(e.deltaY) < 20) return;
 
       isScrolling.current = true;
@@ -228,6 +419,11 @@ function MainMenu() {
     };
 
     const onKeyDown = (e) => {
+      if (e.key === "Escape" && previewImage) {
+        setPreviewImage(null);
+        return;
+      }
+      if (previewImage) return;
       if (e.key === "ArrowDown") handleStep(1);
       if (e.key === "ArrowUp") handleStep(-1);
     };
@@ -238,37 +434,40 @@ function MainMenu() {
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, []);
+  }, [previewImage]);
 
   // Swipe layar sentuh yang mulus & anti pull-to-refresh di HP
+  // Swipe layar sentuh: 1 swipe = 1 kartu (anti lompat & anti pull-to-refresh)
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
     const handleTouchStart = (e) => {
+      if (previewImage) return;
       touchStartY.current = e.touches[0].clientY;
     };
 
     const handleTouchMove = (e) => {
-      if (touchStartY.current === null) return;
-      e.preventDefault(); // Mencegah pull-to-refresh & scroll browser bawaan
+      if (previewImage || touchStartY.current === null) return;
+      // Cegah scroll bawaan & pull-to-refresh browser HP
+      e.preventDefault();
+    };
 
-      if (isScrolling.current) return;
+    const handleTouchEnd = (e) => {
+      if (previewImage || touchStartY.current === null) return;
 
-      const diff = touchStartY.current - e.touches[0].clientY;
-      if (Math.abs(diff) > 35) {
+      const diff = touchStartY.current - e.changedTouches[0].clientY;
+      touchStartY.current = null;
+
+      // Naikkan threshold ke 60px agar tidak terlalu sensitif
+      if (Math.abs(diff) > 60 && !isScrolling.current) {
         isScrolling.current = true;
         handleStep(diff > 0 ? 1 : -1);
-        touchStartY.current = e.touches[0].clientY;
 
         setTimeout(() => {
           isScrolling.current = false;
-        }, 380);
+        }, 420);
       }
-    };
-
-    const handleTouchEnd = () => {
-      touchStartY.current = null;
     };
 
     el.addEventListener("touchstart", handleTouchStart, { passive: true });
@@ -280,7 +479,7 @@ function MainMenu() {
       el.removeEventListener("touchmove", handleTouchMove);
       el.removeEventListener("touchend", handleTouchEnd);
     };
-  }, []);
+  }, [previewImage]);
 
   const current = sections[activeIndex];
 
@@ -436,6 +635,50 @@ function MainMenu() {
           />
         ))}
       </div>
+
+      {/* Modal Lightbox Preview Foto */}
+      <AnimatePresence>
+        {previewImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPreviewImage(null)}
+            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 280, damping: 24 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-3xl w-full max-h-[85dvh] flex flex-col items-center"
+            >
+              <img
+                src={previewImage.file}
+                alt={previewImage.title}
+                className="max-h-[75dvh] w-auto rounded-xl border border-white/15 shadow-2xl object-contain"
+              />
+              <div className="mt-4 flex items-center justify-between w-full max-w-lg text-xs tracking-widest uppercase">
+                <div>
+                  <span className="text-neutral-400 mr-2">
+                    {previewImage.category}
+                  </span>
+                  <span className="text-white font-bold">
+                    {previewImage.title}
+                  </span>
+                </div>
+                <button
+                  onClick={() => setPreviewImage(null)}
+                  className="px-3 py-1 rounded-full border border-white/25 text-white hover:bg-white hover:text-black transition cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
